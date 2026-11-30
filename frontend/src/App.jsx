@@ -18,6 +18,7 @@ const Subjects = lazy(() => import('@/pages/app/Subjects'))
 const SubjectDetail = lazy(() => import('@/pages/app/SubjectDetail'))
 const Revision = lazy(() => import('@/pages/app/Revision'))
 const ProgressPage = lazy(() => import('@/pages/app/ProgressPage'))
+const ExamStudioPage = lazy(() => import('@/pages/app/ExamStudioPage'))
 const SettingsPage = lazy(() => import('@/pages/app/SettingsPage'))
 const FocusModePage = lazy(() => import('@/pages/app/FocusModePage'))
 
@@ -55,6 +56,7 @@ export default function App() {
         {/* Protected routes: User CANNOT access anything here without logging in or signing up */}
         <Route element={<ProtectedRoute />}>
           <Route path="/onboarding" element={<Onboarding />} />
+          <Route path="/exam-studio" element={<Navigate to="/app/exam-studio" replace />} />
           <Route path="/app/focus" element={<FocusModePage />} />
           <Route path="/app/focus/:sessionId" element={<FocusModePage />} />
           <Route path="/app" element={<AppLayout />}>
@@ -65,6 +67,7 @@ export default function App() {
             <Route path="subjects" element={<Subjects />} />
             <Route path="subjects/:id" element={<SubjectDetail />} />
             <Route path="revision" element={<Revision />} />
+            <Route path="exam-studio" element={<ExamStudioPage />} />
             <Route path="progress" element={<ProgressPage />} />
             <Route path="insights" element={<ProgressPage />} />
             <Route path="settings" element={<SettingsPage />} />

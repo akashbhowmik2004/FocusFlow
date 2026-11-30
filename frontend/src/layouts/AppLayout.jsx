@@ -11,6 +11,7 @@ import {
   CheckCircle2,
   ChevronDown,
   Command,
+  GraduationCap,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -41,6 +42,7 @@ const primaryNavItems = [
   { label: 'Planner', path: '/app/planner', icon: CalendarDays },
   { label: 'Subjects', path: '/app/subjects', icon: BookOpen },
   { label: 'Revision', path: '/app/revision', icon: RotateCcw },
+  { label: 'AI Exam Studio', path: '/app/exam-studio', icon: GraduationCap },
   { label: 'Analytics', path: '/app/progress', icon: BarChart3 },
 ]
 
@@ -146,6 +148,7 @@ export default function AppLayout() {
     if (path.startsWith('/app/subjects/')) return 'Course Syllabus'
     if (path.startsWith('/app/subjects')) return 'Subject Library'
     if (path.startsWith('/app/revision')) return 'Revision Center'
+    if (path.startsWith('/app/exam-studio')) return 'AI Exam Studio'
     if (path.startsWith('/app/progress') || path.startsWith('/app/insights')) return 'Telemetry & Insights'
     if (path.startsWith('/app/settings')) return 'Preferences'
     return 'Workspace'
